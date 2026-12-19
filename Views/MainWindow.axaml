@@ -4,10 +4,36 @@
         x:Class="HeyHomeworks.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="HeyHomeworks"
-        Width="420" Height="240">
-    <StackPanel Margin="24" Spacing="12">
-        <TextBox Text="{Binding Name}" PlaceholderText="Your name" />
-        <Button Content="Greet" Command="{Binding GreetCommand}" />
-        <TextBlock Text="{Binding Greeting}" TextWrapping="Wrap" />
-    </StackPanel>
+        Width="480" Height="280"
+        RequestedThemeVariant="Dark"
+        FontFamily="{DynamicResource AppFontFamily}"
+        FontSize="{DynamicResource AppFontSize}"
+        Background="Transparent"
+        TransparencyLevelHint="Transparent"
+        TransparencyBackgroundFallback="{DynamicResource AppWindowBackgroundBrush}"
+        ExtendClientAreaToDecorationsHint="True">
+    <Grid RowDefinitions="40,*">
+        <Border Grid.RowSpan="2"
+                Background="{DynamicResource AppWindowBackgroundBrush}"
+                Opacity="{DynamicResource AppWindowOpacity}" />
+
+        <Grid Grid.Row="0"
+              Background="Transparent"
+              WindowDecorationProperties.ElementRole="TitleBar">
+            <TextBlock Text="HeyHomeworks"
+                       FontSize="{DynamicResource AppTitleFontSize}"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center"
+                       Margin="16,0" />
+            <Button Content="设置"
+                    Command="{Binding OpenSettingsCommand}"
+                    WindowDecorationProperties.ElementRole="User"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Margin="0,0,140,0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Foreground="White" />
+        </Grid>
+    </Grid>
 </Window>

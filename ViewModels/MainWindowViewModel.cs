@@ -1,17 +1,18 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using HeyHomeworks.Services;
 
 namespace HeyHomeworks.ViewModels;
 
 public partial class MainWindowViewModel : ObservableObject
 {
-    [ObservableProperty]
-    private string _name = string.Empty;
+    private readonly IWindowService _windows;
 
-    [ObservableProperty]
-    private string _greeting = "Enter a name and press Greet.";
+    public MainWindowViewModel(IWindowService windows)
+    {
+        _windows = windows;
+    }
 
     [RelayCommand]
-    private void Greet() =>
-        Greeting = string.IsNullOrWhiteSpace(Name) ? "Hello, stranger!" : $"Hello, {Name.Trim()}!";
+    private void OpenSettings() => _windows.ShowSettings();
 }

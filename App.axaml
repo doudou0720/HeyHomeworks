@@ -2,6 +2,27 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="HeyHomeworks.App"
              RequestedThemeVariant="Default">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="AppSettingsBackgroundBrush" Color="#F3F3F3" />
+                    <SolidColorBrush x:Key="AppSettingsSidebarBrush" Color="#E9E9E9" />
+                    <SolidColorBrush x:Key="AppCardBackgroundBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="AppCardBorderBrush" Color="#19000000" />
+                    <SolidColorBrush x:Key="AppSecondaryTextBrush" Color="#99000000" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="AppSettingsBackgroundBrush" Color="#202020" />
+                    <SolidColorBrush x:Key="AppSettingsSidebarBrush" Color="#272727" />
+                    <SolidColorBrush x:Key="AppCardBackgroundBrush" Color="#2D2D2D" />
+                    <SolidColorBrush x:Key="AppCardBorderBrush" Color="#1AFFFFFF" />
+                    <SolidColorBrush x:Key="AppSecondaryTextBrush" Color="#99FFFFFF" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <SolidColorBrush x:Key="AppWindowBackgroundBrush" Color="#000000" />
+        </ResourceDictionary>
+    </Application.Resources>
     <Application.Styles>
         <FluentTheme />
     </Application.Styles>

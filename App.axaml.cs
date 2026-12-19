@@ -1,6 +1,8 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using HeyHomeworks.Data;
+using HeyHomeworks.Services;
 using HeyHomeworks.ViewModels;
 using HeyHomeworks.Views;
 
@@ -14,10 +16,14 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            desktop.MainWindow = new MainWindow
-            {
-                DataContext = new MainWindowViewModel()
-            };
+            var settingsRepository = new JsonSettingsRepository();
+            var appearance = new AvaloniaAppearanceService();
+            appearance.Apply(settingsRepository.Load());
+
+            var mainWindow = new MainWindow();
+            var windows = new SettingsWindowService(mainWindow, settingsRepository, appearance);
+            mainWindow.DataContext = new MainWindowViewModel(windows);
+            desktop.MainWindow = mainWindow;
         }
 
         base.OnFrameworkInitializationCompleted();

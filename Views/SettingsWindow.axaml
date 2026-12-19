@@ -1,0 +1,96 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:HeyHomeworks.ViewModels"
+        x:Class="HeyHomeworks.Views.SettingsWindow"
+        x:DataType="vm:SettingsViewModel"
+        Title="设置"
+        Width="640" Height="400"
+        MinWidth="560" MinHeight="360"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource AppSettingsBackgroundBrush}">
+    <Window.Styles>
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="{DynamicResource AppCardBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AppCardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16" />
+        </Style>
+        <Style Selector="TextBlock.secondary">
+            <Setter Property="Foreground" Value="{DynamicResource AppSecondaryTextBrush}" />
+        </Style>
+    </Window.Styles>
+
+    <Grid ColumnDefinitions="200,*">
+        <Border Background="{DynamicResource AppSettingsSidebarBrush}"
+                BorderBrush="{DynamicResource AppCardBorderBrush}"
+                BorderThickness="0,0,1,0">
+            <ListBox ItemsSource="{Binding Sections}"
+                     SelectedIndex="{Binding SelectedIndex}"
+                     Background="Transparent"
+                     Padding="8">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <TextBlock Text="{Binding}" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+
+        <ScrollViewer Grid.Column="1">
+            <StackPanel Margin="24" Spacing="16">
+                <StackPanel Spacing="8" IsVisible="{Binding IsFontPage}">
+                    <TextBlock Text="字体" FontSize="24" FontWeight="SemiBold" />
+                    <TextBlock Classes="secondary" Text="选择主窗口使用的界面字体" TextWrapping="Wrap" />
+                    <Border Classes="card">
+                        <ComboBox ItemsSource="{Binding Fonts}"
+                                  SelectedItem="{Binding SelectedFont}"
+                                  HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <TextBlock Text="{Binding}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Spacing="8" IsVisible="{Binding IsFontSizePage}">
+                    <TextBlock Text="字体大小" FontSize="24" FontWeight="SemiBold" />
+                    <TextBlock Classes="secondary" Text="调整主窗口界面文字大小" TextWrapping="Wrap" />
+                    <Border Classes="card">
+                        <StackPanel Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="大小" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1"
+                                           Classes="secondary"
+                                           Text="{Binding FontSize, StringFormat='{}{0:F0} px'}" />
+                            </Grid>
+                            <Slider Minimum="12" Maximum="28"
+                                    TickFrequency="1" IsSnapToTickEnabled="True"
+                                    Value="{Binding FontSize}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Spacing="8" IsVisible="{Binding IsOpacityPage}">
+                    <TextBlock Text="窗口透明度" FontSize="24" FontWeight="SemiBold" />
+                    <TextBlock Classes="secondary" Text="调整主窗口黑色背景的不透明度" TextWrapping="Wrap" />
+                    <Border Classes="card">
+                        <StackPanel Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="背景不透明度" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1"
+                                           Classes="secondary"
+                                           Text="{Binding OpacityPercent, StringFormat='{}{0:F0}%'}" />
+                            </Grid>
+                            <Slider Minimum="30" Maximum="100"
+                                    TickFrequency="5" IsSnapToTickEnabled="True"
+                                    Value="{Binding OpacityPercent}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
