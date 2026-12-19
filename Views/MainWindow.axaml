@@ -1,0 +1,13 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:HeyHomeworks.ViewModels"
+        x:Class="HeyHomeworks.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="HeyHomeworks"
+        Width="420" Height="240">
+    <StackPanel Margin="24" Spacing="12">
+        <TextBox Text="{Binding Name}" PlaceholderText="Your name" />
+        <Button Content="Greet" Command="{Binding GreetCommand}" />
+        <TextBlock Text="{Binding Greeting}" TextWrapping="Wrap" />
+    </StackPanel>
+</Window>
